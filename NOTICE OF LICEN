@@ -1,0 +1,27 @@
+NOTICE OF LICENSING
+
+This repository uses different licenses for different materials.
+1) Media and Text (non-code content)
+
+Unless otherwise noted, non-code content in this repository is licensed under:
+
+    Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+    https://creativecommons.org/licenses/by-nc/4.0/
+
+This includes, for example:
+
+    slide deck files
+    screenshots/images
+    video/audio assets
+    page copy and documentation text
+
+2) Demo Code
+
+All source code and code-adjacent files inside /demo are licensed under:
+
+    PolyForm Noncommercial License 1.0.0
+    https://polyformproject.org/licenses/noncommercial/1.0.0/
+
+3) Scope Rule
+
+If there is any conflict or ambiguity, file/folder-specific license notices control over repository-wide defaults.
