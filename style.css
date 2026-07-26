@@ -1,0 +1,117 @@
+:root {
+  --bg: #07070d;
+  --bg-soft: #131326;
+  --text: #eceeff;
+  --muted: #9da3c2;
+  --accent: #61dbff;
+  --danger: #ff2e63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% -10%, #2f1754 0%, transparent 45%),
+    radial-gradient(circle at 90% 10%, #0a3653 0%, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 3.5rem 0 5rem;
+}
+
+.hero {
+  background: linear-gradient(155deg, #131326 0%, #0b0b14 100%);
+  border: 1px solid #282842;
+  border-radius: 18px;
+  padding: 2.4rem;
+  box-shadow: 0 18px 60px #00000066;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 0.4rem 0 0.8rem;
+  line-height: 1.15;
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 1.4rem;
+  background: var(--bg-soft);
+  border: 1px solid #23233b;
+  border-radius: 14px;
+  padding: 1.2rem 1.1rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+.motif {
+  position: relative;
+  margin-top: 1.2rem;
+  height: 84px;
+}
+
+.pin {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 14px;
+  height: 14px;
+  background: var(--danger);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow:
+    0 0 0 4px #ff2e6326,
+    0 0 20px #ff2e6377;
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c5cbff;
+  opacity: 0.42;
+}
+
+.dot-1 { left: 85px; top: 14px; }
+.dot-2 { left: 120px; top: 30px; opacity: 0.34; }
+.dot-3 { left: 165px; top: 20px; opacity: 0.28; }
+.dot-4 { left: 220px; top: 36px; opacity: 0.2; }
+.dot-5 { left: 280px; top: 28px; opacity: 0.16; }
+.dot-6 { left: 330px; top: 50px; opacity: 0.12; }
