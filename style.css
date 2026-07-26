@@ -1,58 +1,151 @@
 :root {
-  --bg: #07070d;
-  --bg-soft: #131326;
-  --text: #eceeff;
-  --muted: #9da3c2;
-  --accent: #61dbff;
-  --danger: #ff2e63;
+  --bg: #03040b;
+  --bg-soft: #0a0d1f;
+  --bg-card: #10142b;
+  --bg-glass: #10142bcc;
+
+  --text: #f4f7ff;
+  --muted: #a8b0d6;
+
+  --blue: #19a7ff;
+  --blue-bright: #52d7ff;
+  --pink: #ff2bd6;
+  --purple: #7b2cff;
+  --red: #ff245f;
+  --gold: #f5c76b;
+
+  --border: #25305f;
+  --border-hot: #2de2ff88;
+
+  --shadow-blue: #19a7ff55;
+  --shadow-pink: #ff2bd644;
+  --shadow-dark: #000000aa;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 20% -10%, #2f1754 0%, transparent 45%),
-    radial-gradient(circle at 90% 10%, #0a3653 0%, transparent 35%),
-    var(--bg);
+  min-height: 100vh;
   color: var(--text);
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
+  background:
+    radial-gradient(circle at 15% -10%, #7b2cff55 0%, transparent 35%),
+    radial-gradient(circle at 88% 5%, #ff2bd633 0%, transparent 32%),
+    radial-gradient(circle at 50% 110%, #19a7ff33 0%, transparent 42%),
+    linear-gradient(135deg, #03040b 0%, #070a18 45%, #10051c 100%);
+  overflow-x: hidden;
+}
+
+/* subtle digital web / matrix layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    linear-gradient(90deg, #19a7ff18 1px, transparent 1px),
+    linear-gradient(#19a7ff14 1px, transparent 1px),
+    radial-gradient(circle at 20% 20%, #ff2bd655 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 35%, #52d7ff66 0 1px, transparent 2px),
+    radial-gradient(circle at 45% 75%, #7b2cff66 0 1px, transparent 2px);
+  background-size: 44px 44px, 44px 44px, 140px 140px, 180px 180px, 220px 220px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+/* diagonal web strands */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0.14;
+  background:
+    repeating-linear-gradient(34deg, transparent 0 72px, #ff2bd6 73px 74px, transparent 75px 148px),
+    repeating-linear-gradient(-28deg, transparent 0 96px, #19a7ff 97px 98px, transparent 99px 190px);
 }
 
 .page {
+  position: relative;
+  z-index: 1;
   width: min(900px, 92vw);
   margin: 0 auto;
   padding: 3.5rem 0 5rem;
 }
 
 .hero {
-  background: linear-gradient(155deg, #131326 0%, #0b0b14 100%);
-  border: 1px solid #282842;
-  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, #111936ee 0%, #070817f2 58%, #15091fee 100%);
+  border: 1px solid var(--border-hot);
+  border-radius: 22px;
   padding: 2.4rem;
-  box-shadow: 0 18px 60px #00000066;
+  box-shadow:
+    0 0 35px var(--shadow-blue),
+    0 0 70px var(--shadow-pink),
+    0 24px 80px var(--shadow-dark);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, transparent 0 20%, #52d7ff22 30%, transparent 42%),
+    radial-gradient(circle at 85% 15%, #ff2bd633, transparent 28%),
+    radial-gradient(circle at 15% 90%, #19a7ff33, transparent 32%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 220px;
+  height: 220px;
+  border: 1px solid #52d7ff66;
+  border-radius: 50%;
+  box-shadow:
+    0 0 24px #52d7ff55,
+    inset 0 0 30px #7b2cff44;
 }
 
 .eyebrow {
+  position: relative;
   margin: 0;
-  color: var(--accent);
-  letter-spacing: 0.12em;
+  color: var(--blue-bright);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 0.78rem;
+  text-shadow:
+    0 0 10px var(--blue),
+    0 0 18px var(--pink);
 }
 
 h1 {
+  position: relative;
   margin: 0.4rem 0 0.8rem;
-  line-height: 1.15;
+  line-height: 1.12;
   font-size: clamp(2rem, 3vw, 3rem);
+  text-shadow:
+    0 0 18px #19a7ff66,
+    0 0 34px #ff2bd633;
 }
 
 h2 {
   margin: 0 0 0.4rem;
   font-size: 1.2rem;
+  color: #ffffff;
 }
 
 p {
@@ -61,21 +154,83 @@ p {
 }
 
 section {
+  position: relative;
   margin-top: 1.4rem;
-  background: var(--bg-soft);
-  border: 1px solid #23233b;
-  border-radius: 14px;
+  background:
+    linear-gradient(145deg, #10142bcc, #080b18dd);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   padding: 1.2rem 1.1rem;
+  box-shadow:
+    0 0 18px #19a7ff1f,
+    inset 0 0 18px #52d7ff08;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #19a7ff55, transparent 30%, transparent 70%, #ff2bd644);
+  opacity: 0.18;
 }
 
 a {
-  color: var(--accent);
+  color: var(--blue-bright);
+  text-decoration-color: #ff2bd688;
+  text-underline-offset: 0.18em;
+  text-shadow: 0 0 10px #19a7ff66;
 }
 
+a:hover {
+  color: #ffffff;
+  text-decoration-color: var(--pink);
+}
+
+button,
+.button {
+  border: 1px solid #52d7ffaa;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, #111936, #15102f);
+  color: var(--text);
+  padding: 0.75rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+  box-shadow:
+    0 0 18px #19a7ff44,
+    inset 0 0 14px #ff2bd61c;
+}
+
+button:hover,
+.button:hover {
+  border-color: var(--pink);
+  box-shadow:
+    0 0 24px #ff2bd666,
+    0 0 34px #19a7ff44;
+}
+
+/* motif becomes a cyber-web tracker line */
 .motif {
   position: relative;
   margin-top: 1.2rem;
   height: 84px;
+}
+
+.motif::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 17px;
+  width: 330px;
+  height: 1px;
+  background:
+    linear-gradient(90deg, var(--red), var(--pink), var(--blue-bright), transparent);
+  box-shadow:
+    0 0 12px var(--pink),
+    0 0 22px var(--blue);
 }
 
 .pin {
@@ -84,12 +239,13 @@ a {
   top: 10px;
   width: 14px;
   height: 14px;
-  background: var(--danger);
+  background: var(--red);
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   box-shadow:
-    0 0 0 4px #ff2e6326,
-    0 0 20px #ff2e6377;
+    0 0 0 4px #ff245f26,
+    0 0 20px #ff245faa,
+    0 0 34px #ff2bd677;
 }
 
 .pin::after {
@@ -102,16 +258,60 @@ a {
 
 .dot {
   position: absolute;
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #c5cbff;
-  opacity: 0.42;
+  background: var(--blue-bright);
+  box-shadow:
+    0 0 10px var(--blue-bright),
+    0 0 18px var(--pink);
 }
 
-.dot-1 { left: 85px; top: 14px; }
-.dot-2 { left: 120px; top: 30px; opacity: 0.34; }
-.dot-3 { left: 165px; top: 20px; opacity: 0.28; }
-.dot-4 { left: 220px; top: 36px; opacity: 0.2; }
-.dot-5 { left: 280px; top: 28px; opacity: 0.16; }
-.dot-6 { left: 330px; top: 50px; opacity: 0.12; }
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid #52d7ff33;
+  border-radius: 50%;
+}
+
+.dot-1 { left: 85px; top: 14px; opacity: 0.9; }
+.dot-2 { left: 120px; top: 30px; opacity: 0.72; background: var(--pink); }
+.dot-3 { left: 165px; top: 20px; opacity: 0.62; }
+.dot-4 { left: 220px; top: 36px; opacity: 0.48; background: var(--purple); }
+.dot-5 { left: 280px; top: 28px; opacity: 0.38; }
+.dot-6 { left: 330px; top: 50px; opacity: 0.28; background: var(--pink); }
+
+/* optional: add this class to any card you want to feel extra “royal hacker” */
+.crown-card {
+  border-color: #f5c76b88;
+  box-shadow:
+    0 0 18px #f5c76b33,
+    0 0 28px #19a7ff22;
+}
+
+.crown-card h2::before {
+  content: "♕ ";
+  color: var(--gold);
+  text-shadow: 0 0 12px #f5c76b99;
+}
+
+/* optional spiderverse-style badge */
+.spider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #ff2bd688;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  color: #ffffff;
+  background: #11091dcc;
+  box-shadow:
+    0 0 16px #ff2bd644,
+    inset 0 0 12px #19a7ff1f;
+}
+
+.spider-badge::before {
+  content: "✦";
+  color: var(--pink);
+}
