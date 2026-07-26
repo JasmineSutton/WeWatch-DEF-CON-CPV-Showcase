@@ -25,10 +25,9 @@ DEF CON 34, Crypto and Privacy Village.
 
 [Download the slides (PDF)](assets/WeWatch_DEFCON34.pdf)
 
-## The thesis, in three screens
+## Key Points
 
-Assume the adversary obtains the entire database. A name and phone number are treated
-as public; the protected secrets are the precise location and who is connected to whom.
+((Lorum Ipsum))
 
 **The public map shows only a fuzzed point.**
 ![Fuzzed public map](assets/screenshot-fuzzed-map.png)
