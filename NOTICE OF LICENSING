@@ -1,27 +1,27 @@
-NOTICE OF LICENSING
+# NOTICE OF LICENSING
 
-This repository uses different licenses for different materials.
-1) Media and Text (non-code content)
+Copyright (c) 2026 Jazz IT Up! Solutions. All rights reserved.
 
-Unless otherwise noted, non-code content in this repository is licensed under:
+This repository contains materials under multiple licenses:
 
-    Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
-    https://creativecommons.org/licenses/by-nc/4.0/
+## 1) Default for non-code content (media/text)
+Unless otherwise noted, non-code content in this repository (including slide deck files, screenshots/images, video/audio assets, and documentation/page text) is licensed under:
 
-This includes, for example:
+**Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**  
+https://creativecommons.org/licenses/by-nc/4.0/
 
-    slide deck files
-    screenshots/images
-    video/audio assets
-    page copy and documentation text
+## 2) Demo code
+All source code and code-adjacent files in `/demo` are licensed under:
 
-2) Demo Code
+**PolyForm Noncommercial License 1.0.0**  
+https://polyformproject.org/licenses/noncommercial/1.0.0/
 
-All source code and code-adjacent files inside /demo are licensed under:
+## 3) Precedence
+If any file or directory includes a specific license notice, that specific notice controls for that file/directory.
 
-    PolyForm Noncommercial License 1.0.0
-    https://polyformproject.org/licenses/noncommercial/1.0.0/
+## 4) Trademark notice
+“WeWatch” and any associated names, logos, and branding are the property of Jazz IT Up! Solutions.  
+No trademark rights are granted by these licenses.
 
-3) Scope Rule
-
-If there is any conflict or ambiguity, file/folder-specific license notices control over repository-wide defaults.
+## 5) Patent notice
+No patent rights are granted, except as may be required by applicable law.
