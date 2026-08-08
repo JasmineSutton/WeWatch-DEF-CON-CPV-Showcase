@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeWatch Circuit DEF CON CPV Showcase</title>
 <style>
-:root{--bg:#03040b;--blue:#19a7ff;--blue-bright:#52d7ff;--pink:#ff2bd6;--purple:#7b2cff;--label:#ff2d91}*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:auto;background:radial-gradient(circle at 50% 52%,rgba(255,43,214,.11) 0%,transparent 35%),radial-gradient(circle at 72% 30%,rgba(25,167,255,.10) 0%,transparent 28%),radial-gradient(circle at 20% 72%,rgba(123,44,255,.11) 0%,transparent 30%),linear-gradient(135deg,#03040b 0%,#080719 52%,#16051d 100%)}.web-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}#circuit-underlay{opacity:.20}.circuit-line{fill:none;stroke:var(--pink);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.72;filter:drop-shadow(0 0 4px var(--pink)) drop-shadow(0 0 11px var(--purple))}.circuit-line.blue{stroke:var(--blue-bright);opacity:.76;filter:drop-shadow(0 0 5px var(--blue-bright)) drop-shadow(0 0 13px var(--blue))}.circuit-line.purple{stroke:var(--purple);opacity:.56;filter:drop-shadow(0 0 5px var(--purple)) drop-shadow(0 0 11px var(--purple))}.circuit-line.dim{opacity:.44;stroke-width:1.15}.circuit-line.hot{stroke:var(--pink);opacity:.88;stroke-width:1.7;animation:circuitPulse 8s ease-in-out infinite}.circuit-ring{fill:none;stroke:var(--pink);stroke-width:1.25;opacity:.44;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--pink)) drop-shadow(0 0 10px var(--purple))}.circuit-ring.blue{stroke:var(--blue-bright);opacity:.46;filter:drop-shadow(0 0 5px var(--blue-bright)) drop-shadow(0 0 12px var(--blue))}.circuit-node{fill:var(--pink);opacity:.78;filter:drop-shadow(0 0 6px var(--pink)) drop-shadow(0 0 14px var(--purple))}.circuit-node.blue{fill:var(--blue-bright);opacity:.82;filter:drop-shadow(0 0 7px var(--blue-bright)) drop-shadow(0 0 16px var(--blue))}.circuit-chip{fill:#070419;stroke:var(--pink);stroke-width:1.35;opacity:.70;filter:drop-shadow(0 0 5px var(--pink)) drop-shadow(0 0 15px var(--purple))}.circuit-chip.blue{stroke:var(--blue-bright);opacity:.62}.circuit-via{fill:none;stroke:var(--pink);stroke-width:1.15;opacity:.56;filter:drop-shadow(0 0 8px var(--pink))}.circuit-via.blue{stroke:var(--blue-bright);opacity:.58;filter:drop-shadow(0 0 9px var(--blue-bright))}.web-line{fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.72;filter:drop-shadow(0 0 5px var(--blue-bright)) drop-shadow(0 0 13px var(--blue));animation:neonShift 9s ease-in-out infinite}.web-line:nth-child(2n){animation-delay:-2s}.web-line:nth-child(3n){animation-delay:-4s}.web-line:nth-child(4n){animation-delay:-6s}.web-spoke{opacity:.58}.web-ring{opacity:.78}.web-outer{opacity:.45}.hub{fill:var(--blue-bright);opacity:.85;filter:drop-shadow(0 0 8px var(--blue-bright)) drop-shadow(0 0 18px var(--blue));animation:hubPulse 2.8s ease-in-out infinite alternate}.web-label{fill:var(--label);font:700 34px Segoe UI,Roboto,Helvetica,Arial,sans-serif;filter:drop-shadow(0 0 4px #ff2d91) drop-shadow(0 0 12px #ff2d91);pointer-events:none;display:none}@keyframes circuitPulse{0%,100%{opacity:.46}45%{opacity:.88}70%{opacity:.62}}@keyframes neonShift{0%,100%{stroke:var(--blue);filter:drop-shadow(0 0 5px var(--blue-bright)) drop-shadow(0 0 13px var(--blue))}40%{stroke:var(--pink);filter:drop-shadow(0 0 7px var(--pink)) drop-shadow(0 0 18px var(--pink))}70%{stroke:var(--purple);filter:drop-shadow(0 0 7px var(--purple)) drop-shadow(0 0 16px var(--purple))}}@keyframes hubPulse{from{r:3.5;opacity:.55}to{r:6;opacity:.98}}
+:root{--bg:#03040b;--blue:#19a7ff;--blue-bright:#52d7ff;--pink:#ff2bd6;--purple:#7b2cff;--label:#ff2d91}*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;min-height:100vh;overflow:auto;background:var(--bg)}body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:#03040b url("WebGraffiti.gif") center center/cover no-repeat}
 
 /* Foreground layout boxes from first iteration */
 .page {
@@ -97,11 +97,10 @@
 
 .motif {
   --trail-base-y:0px;
-  position:absolute;
-  right:42px;
-  top:42px;
+  position:relative;
   width:248px;
   height:168px;
+  margin-top:22px;
   border-radius:999px;
   border:1px solid rgba(82,215,255,.24);
   background:
@@ -174,12 +173,15 @@
   }
 
   .motif {
-    position:relative;
-    right:auto;
-    top:auto;
     width:176px;
     height:118px;
     margin-top:24px;
+  }
+}
+
+@media (max-aspect-ratio: 3/4) {
+  body::before {
+    background-position: 58% center;
   }
 }
 
@@ -241,24 +243,25 @@
       recorded session can be linked here as they become 
       available. Built and presented by Jasmine Sutton, MS.</p>
   </section>
-</main>
 
-<svg class="web-canvas" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="circuit-underlay"></g><g id="web"></g><g id="labels"></g></svg>
-<script>
-(()=>{
-const NS="http://www.w3.org/2000/svg",circuit=document.getElementById("circuit-underlay"),web=document.getElementById("web"),labels=document.getElementById("labels");
-function p(cx,cy,a,r){return{x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r}}function path(parent,d,cls){const e=document.createElementNS(NS,"path");e.setAttribute("d",d);e.setAttribute("class",cls);parent.appendChild(e);return e}function circ(parent,x,y,r,cls){const e=document.createElementNS(NS,"circle");e.setAttribute("cx",Number(x).toFixed(1));e.setAttribute("cy",Number(y).toFixed(1));e.setAttribute("r",r);e.setAttribute("class",cls);parent.appendChild(e);return e}function rect(parent,x,y,w,h,cls){const e=document.createElementNS(NS,"rect");e.setAttribute("x",Number(x-w/2).toFixed(1));e.setAttribute("y",Number(y-h/2).toFixed(1));e.setAttribute("width",w);e.setAttribute("height",h);e.setAttribute("rx",Math.min(8,w*.14));e.setAttribute("class",cls);parent.appendChild(e);return e}
-function cPoint(deg,r){const a=deg*Math.PI/180;return[650+Math.cos(a)*r,410+Math.sin(a)*r]}function cPath(points,cls="circuit-line"){const d=points.map((q,i)=>`${i?"L":"M"} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" ");path(circuit,d,cls)}function cNode(x,y,r=2.5,cls="circuit-node"){circ(circuit,x,y,r,cls)}function cVia(x,y,r=4.5,cls="circuit-via"){circ(circuit,x,y,r,cls)}function cChip(x,y,w,h,cls="circuit-chip"){rect(circuit,x,y,w,h,cls)}function cRoute(points,cls="circuit-line",nodeEvery=3){cPath(points,cls);points.forEach((q,i)=>{if(i===0||i===points.length-1||i%nodeEvery===0)cNode(q[0],q[1],i===points.length-1?2.8:2.0,cls.includes("blue")?"circuit-node blue":"circuit-node")})}
-function facetedArc(r,s,e,cls="circuit-ring",step=8){const pts=[],n=Math.max(2,Math.ceil(Math.abs(e-s)/step));for(let i=0;i<=n;i++){pts.push(cPoint(s+(e-s)*i/n,r))}cPath(pts,cls)}
-function spoke({baseDeg,laneOffset=0,startR=92,endR=610,jogSign=1,jogSize=5,cls="circuit-line",secondJog=true}){const deg=baseDeg+laneOffset;const pattern=[{r:startR,a:0},{r:startR+64,a:0},{r:startR+98,a:jogSign*jogSize},{r:startR+176,a:jogSign*jogSize},{r:startR+252,a:jogSign*jogSize}];if(secondJog){pattern.push({r:startR+292,a:jogSign*(jogSize+4)},{r:startR+390,a:jogSign*(jogSize+4)},{r:endR,a:jogSign*(jogSize+4)})}else{pattern.push({r:startR+370,a:jogSign*jogSize},{r:endR,a:jogSign*jogSize})}const pts=pattern.map(q=>cPoint(deg+q.a,q.r));cRoute(pts,cls);if(Math.abs(Math.round(laneOffset))%12===0){const v=pts[Math.min(4,pts.length-2)];cVia(v[0],v[1],3.6,cls.includes("blue")?"circuit-via blue":"circuit-via")}}
-function bundle({centerDeg,spread=40,count=11,blueBias=false}){const start=centerDeg-spread/2,step=spread/Math.max(1,count-1);for(let i=0;i<count;i++){const off=start+i*step-centerDeg;const cls=i%7===0?"circuit-line hot":blueBias?(i%3===0?"circuit-line":"circuit-line blue"):(i%3===0?"circuit-line blue":"circuit-line");spoke({baseDeg:centerDeg,laneOffset:off,startR:88+(i%3)*8,endR:610+(i%4)*26,jogSign:i%2===0?1:-1,jogSize:4+(i%3),cls,secondJog:i%4!==0})}}
-function stub(deg,r,off,len,cls){const p1=cPoint(deg+off,r),p2=cPoint(deg+off,r+48),p3=cPoint(deg+off+5,r+78),p4=cPoint(deg+off+5,r+len+115);cRoute([p1,p2,p3,p4],cls)}
-function drawCircuit(){[{r:145,segs:[[188,248],[280,344],[18,82],[110,168]],cls:"circuit-ring blue"},{r:210,segs:[[176,232],[252,310],[328,388],[48,104],[126,176]],cls:"circuit-ring"},{r:285,segs:[[164,220],[238,294],[312,360],[14,66],[88,148]],cls:"circuit-ring blue"},{r:365,segs:[[154,206],[224,278],[298,348],[6,58],[78,132],[144,184]],cls:"circuit-ring"},{r:455,segs:[[144,194],[212,266],[284,336],[354,402],[62,116],[132,182]],cls:"circuit-ring blue"},{r:535,segs:[[136,182],[198,250],[266,318],[334,386],[48,96],[112,164]],cls:"circuit-ring"}].forEach(R=>R.segs.forEach(s=>facetedArc(R.r,s[0],s[1],R.cls,8)));cChip(650,410,122,96,"circuit-chip");cChip(650,410,78,60,"circuit-chip blue");cVia(650,410,31,"circuit-via");cVia(650,410,18,"circuit-via blue");[{centerDeg:0,spread:46,count:10,blueBias:true},{centerDeg:45,spread:42,count:9,blueBias:true},{centerDeg:90,spread:42,count:9,blueBias:true},{centerDeg:135,spread:46,count:10,blueBias:false},{centerDeg:180,spread:50,count:11,blueBias:false},{centerDeg:225,spread:46,count:10,blueBias:false},{centerDeg:270,spread:42,count:9,blueBias:false},{centerDeg:315,spread:42,count:9,blueBias:true}].forEach(bundle);[[-20,235,-10,125,"circuit-line blue dim"],[18,245,10,130,"circuit-line dim"],[62,250,-12,126,"circuit-line blue dim"],[118,245,12,130,"circuit-line dim"],[158,250,-10,125,"circuit-line blue dim"],[202,245,10,130,"circuit-line dim"],[244,250,-12,126,"circuit-line blue dim"],[298,245,12,130,"circuit-line dim"],[338,250,-10,125,"circuit-line blue dim"]].forEach(x=>stub(...x));[[176,145,12,"circuit-node blue"],[1045,150,12,"circuit-node blue"],[1090,650,10,"circuit-node"],[205,685,10,"circuit-node"],[472,72,7,"circuit-node"],[850,72,7,"circuit-node blue"],[470,748,7,"circuit-node blue"],[850,742,7,"circuit-node"]].forEach(x=>cNode(...x));[[178,188,48,28,"circuit-chip"],[1018,188,48,28,"circuit-chip blue"],[218,626,54,30,"circuit-chip blue"],[982,626,54,30,"circuit-chip"]].forEach(x=>cChip(...x));for(let i=0;i<52;i++){if(i%8===0)continue;const q=cPoint(i*(360/52),610+(i%3)*30);cNode(q[0],q[1],i%10===0?3.8:2.1,i%4===0?"circuit-node blue":"circuit-node")}}
-function arcDepth(label){if(label==="G")return .78;if(label==="F")return .86;if(label==="D")return .90;if(label==="C")return .79;return .70}function tilt(label){if(label==="F")return .38;if(label==="D")return .34;if(label==="C")return .43;return .62}function hash(label,ri,si){const s=`${label}:${ri}:${si}`;let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%100000;return h/100000}function skip(label,ri,si){if(label==="G")return hash(label,ri,si)<(ri<3?.23:.10);if(label==="A")return(ri===0&&si===1)||(ri===0&&si===4)||(ri===1&&si===7);return false}function varied(rings,ri,si,r,maxL,maxR,label){const prev=ri===0?r*.55:rings[ri-1],next=ri===rings.length-1?r*1.22:rings[ri+1],lane=Math.max(1,Math.min(r-prev,next-r)),maxT=Math.max(4,lane*tilt(label)),raw=((si%2===0?1:-1)*maxT)+((ri%2===0?1:-1)*maxT*.35);return{r1:Math.min(maxL,Math.max(8,r+raw)),r2:Math.min(maxR,Math.max(8,r-raw*.65))}}
-function makeWeb({label,cx,cy,startDeg,endDeg,spokeCount,rings,baseRadius,rotationDeg=0,maxRPattern=[1],labelX,labelY,cornerWeb=false}){const angles=[],start=(startDeg+rotationDeg)*Math.PI/180,end=(endDeg+rotationDeg)*Math.PI/180;for(let i=0;i<spokeCount;i++){angles.push(start+(end-start)*(spokeCount===1?0:i/(spokeCount-1)))}const maxR=angles.map((_,i)=>baseRadius*maxRPattern[i%maxRPattern.length]);angles.forEach((a,i)=>{const q=p(cx,cy,a,maxR[i]);path(web,`M ${cx.toFixed(1)} ${cy.toFixed(1)} L ${q.x.toFixed(1)} ${q.y.toFixed(1)}`,"web-line web-spoke")});rings.forEach((rv,ri)=>{for(let i=0;i<angles.length-1;i++){if(skip(label,ri,i))continue;const vr=varied(rings,ri,i,rv,maxR[i],maxR[i+1],label);if(vr.r1>maxR[i]||vr.r2>maxR[i+1])continue;const a1=angles[i],a2=angles[i+1],p1=p(cx,cy,a1,vr.r1),p2=p(cx,cy,a2,vr.r2),mid=p(cx,cy,(a1+a2)/2,((vr.r1+vr.r2)/2)*arcDepth(label));path(web,`M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${mid.x.toFixed(1)} ${mid.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`,rv>baseRadius*.72?"web-line web-ring web-outer":"web-line web-ring")}});circ(web,cx,cy,cornerWeb?4.5:5,"hub");if(labelX!==undefined){const t=document.createElementNS(NS,"text");t.setAttribute("x",labelX);t.setAttribute("y",labelY);t.setAttribute("class","web-label");t.textContent=label;labels.appendChild(t)}}
-function drawWebs(){makeWeb({label:"G",cx:610,cy:385,startDeg:-160,endDeg:172,spokeCount:13,rings:[24,38,55,76,105,160,220,290,365,445],baseRadius:510,rotationDeg:150,maxRPattern:[1,.88,.76,.82,.98,1.10,1.02,.92,.84,.94,1.06,.98,.90],labelX:608,labelY:391});makeWeb({label:"A",cx:90,cy:80,startDeg:-30,endDeg:230,spokeCount:10,rings:[34,70,118,178,246],baseRadius:315,rotationDeg:275,maxRPattern:[1,.82,.96,.78,1.08,.88,1.04,.76,.94,1.02],labelX:94,labelY:88});makeWeb({label:"B",cx:-28,cy:350,startDeg:-78,endDeg:92,spokeCount:8,rings:[38,84,142,214,292],baseRadius:355,rotationDeg:150,maxRPattern:[.88,1.02,.80,.94,1.06,.84,1,.92],labelX:24,labelY:352});makeWeb({label:"C",cx:0,cy:800,startDeg:92,endDeg:194,spokeCount:9,rings:[36,74,118,168,226,288],baseRadius:330,rotationDeg:180,maxRPattern:[1,.92,1.06,.88,1.02,.94,1.08,.90,1],labelX:214,labelY:745,cornerWeb:true});makeWeb({label:"D",cx:1200,cy:0,startDeg:92,endDeg:194,spokeCount:9,rings:[36,74,118,168,226,288],baseRadius:330,rotationDeg:0,maxRPattern:[1,.92,1.06,.88,1.02,.94,1.08,.90,1],labelX:1128,labelY:72,cornerWeb:true});makeWeb({label:"F",cx:1200,cy:800,startDeg:170,endDeg:358,spokeCount:9,rings:[38,78,128,190,262],baseRadius:360,rotationDeg:280,maxRPattern:[.94,1.04,.84,1,.90,1.10,.86,.98,1.06],labelX:1044,labelY:675})}
-drawCircuit();drawWebs();
-})();
-</script>
+<section id="sponsor">
+  <h2>Sponsorship & Contact</h2>
+  <p>
+    This project was made by one person over several months of lack of sleep and eternal drive.
+    Many things were sacrificed to get this project to where it is, but I'm not done yet!
+    If you would like to help, I'd be eternally grateful.
+  </p>
+
+  <p>
+    <a href="https://github.com/sponsors/JasmineSutton" target="_blank" rel="noopener noreferrer">
+      <img alt="Sponsor @JasmineSutton" src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?logo=github">
+    </a>
+    <a href="mailto:jasmine.sutton@live.com" class="btn btn-contact">Contact</a>
+  </p>
+
+</section>
+
+
+</main>
 </body>
 </html>
