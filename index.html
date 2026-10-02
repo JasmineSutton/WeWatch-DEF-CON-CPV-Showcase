@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeWatch Circuit DEF CON CPV Showcase</title>
 <style>
-:root{--bg:#03040b;--blue:#19a7ff;--blue-bright:#52d7ff;--pink:#ff2bd6;--purple:#7b2cff;--label:#ff2d91}*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;min-height:100vh;overflow:auto;background:var(--bg)}body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:#03040b url("WebGraffiti.gif") center center/cover no-repeat}
+:root{--bg:#03040b;--blue:#19a7ff;--blue-bright:#52d7ff;--pink:#ff2bd6;--purple:#7b2cff;--label:#ff2d91}*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;min-height:100vh;overflow:auto;background:var(--bg)}.bg-video{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:center center;background:#03040b url("WebGraffiti-poster.jpg") center center/cover no-repeat}.bg-video-fallback{position:fixed;inset:0;z-index:0;pointer-events:none;background:#03040b url("WebGraffiti-poster.jpg") center center/cover no-repeat}body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg, rgba(3,4,11,.30), rgba(3,4,11,.40)),radial-gradient(circle at 50% 20%, rgba(10,14,32,.12), transparent 55%),radial-gradient(circle at 50% 80%, rgba(4,6,16,.18), transparent 60%)}
 
 /* Foreground layout boxes from first iteration */
 .page {
   position:relative;
   z-index:3;
+  isolation:isolate;
   width:min(980px, calc(100% - 40px));
   margin:0 auto;
   padding:64px 0 96px;
@@ -24,14 +25,15 @@
   overflow:hidden;
   border:1px solid rgba(82,215,255,.22);
   background:
-    linear-gradient(135deg, rgba(7,7,18,.76), rgba(18,12,40,.66)),
-    radial-gradient(circle at 14% 18%, rgba(82,215,255,.12), transparent 34%),
-    radial-gradient(circle at 86% 12%, rgba(255,43,214,.13), transparent 30%);
+    linear-gradient(135deg, rgba(7,7,18,.84), rgba(18,12,40,.76)),
+    radial-gradient(circle at 14% 18%, rgba(82,215,255,.10), transparent 34%),
+    radial-gradient(circle at 86% 12%, rgba(255,43,214,.11), transparent 30%);
   box-shadow:
     0 0 0 1px rgba(255,255,255,.04) inset,
     0 18px 46px rgba(0,0,0,.36),
     0 0 34px rgba(25,167,255,.08);
-  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(5px) saturate(112%);
+  backdrop-filter:blur(5px) saturate(112%);
 }
 
 .hero {
@@ -207,14 +209,19 @@
 }
 
 @media (max-aspect-ratio: 3/4) {
-  body::before {
-    background-position: 58% center;
+  .bg-video {
+    object-position:58% center;
   }
 }
 
 </style>
 </head>
 <body>
+<div class="bg-video-fallback" aria-hidden="true"></div>
+<video class="bg-video" autoplay muted loop playsinline preload="auto" poster="WebGraffiti-poster.jpg" aria-hidden="true" tabindex="-1">
+  <source src="WebGraffiti.webm" type="video/webm">
+  <source src="WebGraffiti.mp4" type="video/mp4">
+</video>
 
 <main class="page">
   <header class="hero">
@@ -294,5 +301,41 @@
 
 
 </main>
+<script>
+  (() => {
+    const video = document.querySelector('.bg-video');
+    const fallback = document.querySelector('.bg-video-fallback');
+
+    if (!video) {
+      return;
+    }
+
+    const hideFallback = () => {
+      if (fallback) {
+        fallback.style.display = 'none';
+      }
+    };
+
+    video.addEventListener('playing', hideFallback, { once: true });
+
+    const tryPlay = () => {
+      const playPromise = video.play();
+
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (fallback) {
+            fallback.style.display = '';
+          }
+        });
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', tryPlay, { once: true });
+    } else {
+      tryPlay();
+    }
+  })();
+</script>
 </body>
 </html>
