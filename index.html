@@ -214,6 +214,34 @@
   }
 }
 
+@supports (-moz-appearance:none) {
+  .hero,
+  .page section {
+    background:
+      linear-gradient(135deg, rgba(7,7,18,.90), rgba(18,12,40,.84)),
+      radial-gradient(circle at 14% 18%, rgba(82,215,255,.08), transparent 34%),
+      radial-gradient(circle at 86% 12%, rgba(255,43,214,.09), transparent 30%);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-video {
+    display:none;
+  }
+
+  .hero,
+  .page section {
+    background:
+      linear-gradient(135deg, rgba(7,7,18,.92), rgba(18,12,40,.88)),
+      radial-gradient(circle at 14% 18%, rgba(82,215,255,.07), transparent 34%),
+      radial-gradient(circle at 86% 12%, rgba(255,43,214,.08), transparent 30%);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -319,6 +347,12 @@
     video.addEventListener('playing', hideFallback, { once: true });
 
     const tryPlay = () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        return;
+      }
+
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
