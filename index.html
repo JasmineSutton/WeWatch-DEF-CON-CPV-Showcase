@@ -257,7 +257,9 @@
     <h1>Privacy-by-Design Community Safety Reporting 
       </h1>
     <p>
-      WeWatch is a map-driven incident reporting platform designed around the assumption that attacks are inevitable. Presented at Crypto and Privacy Village at DEF CON 34.
+      WeWatch is a privacy- and security-first community safety platform built on a simple premise: you should not have to sacrifice your privacy to protect your community.
+
+I designed WeWatch under the assumption that attacks are inevitable and that, someday, its database could be compromised. With that in mind, I wanted to build a platform that could serve its purpose while knowing as little as possible about the people using it. Who you are, where exactly you were, and who you care about should not be the cost of participating in community safety.
     </p>
     <div class="motif" aria-hidden="true">
       <span class="pin"></span>
@@ -278,17 +280,20 @@
 
   <section id="thesis">
     <h2>Core idea</h2>
-    <p>Most safety apps collect sensitive data first and 
-        protect it later. WeWatch flips that model: sensitive 
-        fields are transformed before storage so the platform 
-        is structurally limited in what it can reveal, 
-        even after compromise.</p>
+    <p>When I began designing WeWatch, I wasn't just asking how I could protect people's data. I was asking how I could keep the application itself from becoming an instrument of surveillance.
+
+Community safety applications have the potential to do an incredible amount of good, but they also have the potential to expose the very people they were built to protect. Information about where someone has been, who they associate with, and how they behave over time can be incredibly dangerous in the wrong hands.
+
+So I started asking myself what I actually needed to know about someone to provide these services. As it turns out, not much. Where identifying information isn't necessary, I don't collect it. Where it is, I look for ways to obfuscate it, encrypt it, or limit how long it exists within the system. Rather than relying entirely on my ability to protect sensitive information, I wanted to limit how much information I would ever be in a position to compromise.</p>
   </section>
 
   <section id="threat-model">
     <h2>Threat model</h2>
-    <p>The focus is practical adversaries: abusers, stalkers, 
-      mass scrapers, malicious insiders, and breach actors.</p>
+    <p>For some people, being found by the wrong person is itself a threat to their safety. I wanted to consider not only the traditional cybersecurity threats associated with building an application, but also the ways people might abuse its intended functionality. That includes stalkers, abusive partners, malicious insiders, mass data collectors, curious neighbors, and, of course, anyone who manages to get their hands on my database.
+
+Throughout development, I continually asked myself two questions:
+  1. What could someone learn about another person using this application?
+  2. What could they learn if they compromised it?</p>
     </section>
 
   <section id="how-it-works">
@@ -300,18 +305,35 @@
 
   <section id="defcon-talk">
     <h2>DEF CON 34 showcase</h2>
-    <p>This work was presented at Crypto and Privacy Village 
-      at DEF CON 34. Slides, testing artifacts, and the 
-      recorded session can be linked here as they become 
-      available. Built and presented by Jasmine Sutton, MS.</p>
+    <pYour Friendly Neighborhood Privacy Advocate
+
+In August 2026, I had the incredible opportunity to present WeWatch at the Cryptography and Privacy Village at DEF CON 34.
+
+Throughout my presentation, I drew inspiration from one of my favorite superheroes: Spider-Man.
+
+Spider-Man is able to protect his community without surrendering his identity to it. His anonymity isn't an obstacle to his ability to help people. It's part of what allows him to continue doing so.
+
+Why shouldn't the rest of us be afforded that same opportunity?
+
+My presentation explored the surveillance risks associated with existing community safety platforms, the architectural decisions behind WeWatch, what I discovered while attacking my own application, and what those discoveries taught me about designing for privacy.
+
+I've continued developing and attacking WeWatch since DEF CON, and the project has evolved considerably as a result. 
+      
+      Built and presented by Jasmine Sutton, MS.</p>
   </section>
 
 <section id="sponsor">
   <h2>Sponsorship & Contact</h2>
   <p>
     This project was made by one person over several months of lack of sleep and eternal drive.
-    Many things were sacrificed to get this project to where it is, but I'm not done yet!
-    If you would like to help, I'd be eternally grateful.
+    Many things were sacrificed to get this project to where it is, but I'm not done yet! 
+
+    I genuinely believe that we can build technology that empowers communities without compromising the people within them, and I'd love to continue exploring what that looks like.
+
+Beyond continuing development, my research focuses on understanding how much privacy these architectural decisions actually afford us, how those protections hold up against sustained attacks, and how we might evaluate privacy architectures before applications are ever deployed.
+
+If you believe in what I'm trying to accomplish and would like to support this work, I'd be incredibly grateful. Sponsorship helps cover infrastructure, continued development, and security testing.
+
   </p>
 
   <p>
