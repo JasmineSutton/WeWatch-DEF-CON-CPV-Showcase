@@ -2,374 +2,508 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WeWatch Circuit DEF CON CPV Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-:root{--bg:#03040b;--blue:#19a7ff;--blue-bright:#52d7ff;--pink:#ff2bd6;--purple:#7b2cff;--label:#ff2d91}*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;min-height:100vh;overflow:auto;background:var(--bg)}.bg-video{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:center center;background:#03040b url("WebGraffiti-poster.jpg") center center/cover no-repeat}.bg-video-fallback{position:fixed;inset:0;z-index:0;pointer-events:none;background:#03040b url("WebGraffiti-poster.jpg") center center/cover no-repeat}body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg, rgba(3,4,11,.30), rgba(3,4,11,.40)),radial-gradient(circle at 50% 20%, rgba(10,14,32,.12), transparent 55%),radial-gradient(circle at 50% 80%, rgba(4,6,16,.18), transparent 60%)}
-
-/* Foreground layout boxes from first iteration */
-.page {
-  position:relative;
-  z-index:3;
-  isolation:isolate;
-  width:min(980px, calc(100% - 40px));
-  margin:0 auto;
-  padding:64px 0 96px;
-  color:var(--text, #eceeff);
-  font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+/* Layout: web-graffiti video stays fixed behind see-through glass cards; one narrow column, cards stack. */
+:root{
+  color-scheme:dark;
+  --bg:#03040b;
+  --ink:#eceeff;
+  --ink-soft:rgba(236,238,255,.80);
+  --ink-faint:rgba(236,238,255,.58);
+  --blue:#19a7ff;
+  --cyan:#52d7ff;
+  --pink:#ff2bd6;
+  --purple:#7b2cff;
+  --mint:#5dffc8;
+  --amber:#ffb547;
+  --line:rgba(82,215,255,.22);
+  --glass-a:rgba(7,7,18,.84);
+  --glass-b:rgba(18,12,40,.76);
+  --tile:rgba(255,255,255,.035);
+  --f-display:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --f-body:var(--f-display);
+  --f-mono:var(--f-display);
 }
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--f-body)}
 
-.hero,
-.page section {
-  position:relative;
-  overflow:hidden;
-  border:1px solid rgba(82,215,255,.22);
-  background:
-    linear-gradient(135deg, rgba(7,7,18,.84), rgba(18,12,40,.76)),
-    radial-gradient(circle at 14% 18%, rgba(82,215,255,.10), transparent 34%),
-    radial-gradient(circle at 86% 12%, rgba(255,43,214,.11), transparent 30%);
-  box-shadow:
-    0 0 0 1px rgba(255,255,255,.04) inset,
-    0 18px 46px rgba(0,0,0,.36),
-    0 0 34px rgba(25,167,255,.08);
-  -webkit-backdrop-filter:blur(3px);
-  backdrop-filter:blur(3px);
+/* Background: unchanged from the original page */
+.bg-video{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;object-fit:cover;object-position:center center;background:var(--bg) url("WebGraffiti-poster.jpg") center center/cover no-repeat}
+.bg-video-fallback{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--bg) url("WebGraffiti-poster.jpg") center center/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,4,11,.30),rgba(3,4,11,.40)),radial-gradient(circle at 50% 20%,rgba(10,14,32,.12),transparent 55%),radial-gradient(circle at 50% 80%,rgba(4,6,16,.18),transparent 60%)}
+
+.page{position:relative;z-index:3;isolation:isolate;width:100%;max-width:1020px;margin:0 auto;padding-block:64px 72px;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));display:grid;gap:24px}
+
+/* Glass cards: same see-through recipe as the original page */
+.glass{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:34px 38px;
+  background:linear-gradient(135deg,var(--glass-a),var(--glass-b)),radial-gradient(circle at 14% 18%,rgba(82,215,255,.10),transparent 34%),radial-gradient(circle at 86% 12%,rgba(255,43,214,.11),transparent 30%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 18px 46px rgba(0,0,0,.36),0 0 34px rgba(25,167,255,.08);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+
+.label{margin:0 0 10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h2{margin:0 0 16px;font-family:var(--f-display);font-weight:700;font-size:clamp(1.45rem,2.6vw,1.9rem);line-height:1.12;color:#fff;text-wrap:balance;text-shadow:0 0 16px rgba(255,43,214,.25)}
+h3{margin:0 0 8px;font-family:var(--f-display);font-weight:600;font-size:1.15rem;color:#fff}
+p{margin:0;color:var(--ink-soft);font-size:1.02rem;line-height:1.7;max-width:66ch}
+.stack{display:grid;gap:14px}
+a{color:var(--cyan)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+strong{color:#fff;font-weight:600}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center;padding:52px 52px 46px;border-radius:30px}
+.hero-copy{min-width:0;display:grid;gap:16px}
+.hero-premise-row{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center}
+.eyebrow{margin:0;color:var(--cyan);text-transform:uppercase;letter-spacing:-.02em;font-family:var(--f-display);font-size:clamp(2.6rem,6vw,4.4rem);line-height:.9;font-weight:700;text-shadow:0 0 18px rgba(82,215,255,.55)}
+.hero h1{margin:0;font-family:var(--f-display);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 0 12px rgba(82,215,255,.34),0 0 28px rgba(255,43,214,.28)}
+.premise{margin:6px 0 0;font-family:var(--f-display);font-weight:500;font-size:clamp(1.2rem,2.3vw,1.5rem);line-height:1.35;color:#fff;max-width:30ch;text-wrap:balance}
+.premise em{font-style:normal;color:var(--pink);text-shadow:0 0 14px rgba(255,43,214,.5)}
+.chip{display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:6px 12px;border:1px solid rgba(255,43,214,.4);border-radius:999px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#ffd6f6;background:rgba(255,43,214,.08)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;color:#fff;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,#db61a2,#a23be8);box-shadow:0 0 18px rgba(255,43,214,.3)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{border-color:rgba(82,215,255,.45);background:rgba(82,215,255,.06)}
+.btn-ghost:hover{background:rgba(82,215,255,.14)}
+.btn-contact{width:93px;height:20px;padding:0 6px;justify-content:center;line-height:1}
+
+/* Animation tiles */
+.anim{display:block;width:100%;height:auto;max-width:100%}
+.tile{border:1px solid rgba(82,215,255,.18);border-radius:16px;background:var(--tile)}
+.hero-art{display:grid;gap:8px;justify-items:center}
+.hero-art .tile{width:100%;padding:10px}
+.caption{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);text-align:center}
+
+/* Core idea */
+.pull{margin:8px 0 0;padding:18px 22px;border-left:3px solid var(--pink);border-radius:4px 14px 14px 4px;background:rgba(255,43,214,.07);font-family:var(--f-display);font-size:1.18rem;line-height:1.45;color:#fff;max-width:60ch}
+.pull span{display:block;margin-top:8px;font-family:var(--f-body);font-size:.98rem;color:var(--ink-soft)}
+
+/* Threat model */
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px;padding:0;list-style:none}
+.who li{padding:7px 12px;border-radius:999px;border:1px solid rgba(123,44,255,.55);background:rgba(123,44,255,.12);font-size:.9rem;color:#e7dcff}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 0;padding:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:18px 20px;border-radius:16px;border:1px solid rgba(82,215,255,.2);background:var(--tile);font-family:var(--f-display);font-size:1.12rem;line-height:1.35;color:#fff}
+.qs li::before{content:counter(q);font-size:2.2rem;line-height:1;font-weight:700;color:var(--cyan);text-shadow:0 0 14px rgba(82,215,255,.6)}
+
+/* How it works */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.principle{min-width:0;display:grid;align-content:start;gap:10px;padding:14px 16px 18px;border-radius:18px;border:1px solid rgba(82,215,255,.18);background:var(--tile)}
+.principle .tile{border:0;background:rgba(3,4,11,.45)}
+.principle p{font-size:.96rem;line-height:1.6}
+.wip{margin-top:6px;padding:18px 20px;border-radius:16px;border:1px dashed rgba(255,181,71,.45);background:rgba(255,181,71,.05)}
+.wip h3{display:flex;align-items:center;gap:10px;font-size:1rem}
+.wip ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.wip li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;color:var(--ink-soft);line-height:1.55}
+.tag{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:6px;color:#1a1200;background:var(--amber);white-space:nowrap}
+
+/* DEF CON */
+.talk{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:28px;align-items:start}
+.talk-copy{min-width:0;display:grid;gap:14px}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.media-item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid rgba(82,215,255,.2);background:var(--tile)}
+.media-item svg{width:34px;height:34px}
+.media-item b{display:block;font-family:var(--f-display);color:#fff;font-size:1rem}
+.media-item small{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.byline{font-size:.95rem;color:var(--ink-faint)}
+.talk-art{display:grid;gap:8px;justify-items:center}
+.talk-art .tile{width:100%;padding:8px}
+
+/* Sponsor */
+.sponsor{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:24px;align-items:start}
+.sponsor-copy{min-width:0;display:grid;gap:14px}
+.mail{font-family:var(--f-mono);font-size:.85rem;color:var(--ink-faint);user-select:all}
+.spider-wrap{align-self:stretch;display:flex;justify-content:center}
+
+footer{text-align:center;font-size:.85rem;color:var(--ink-faint);padding-top:4px}
+
+/* ---------- SVG animation styling ---------- */
+svg text{font-family:var(--f-mono)}
+.grid-line{stroke:rgba(82,215,255,.13);stroke-width:1}
+
+/* A. No trail (hero) */
+.trail-pin{animation:walk 6s linear infinite}
+.trail-pin path{fill:url(#pinGrad)}
+.trail-pin circle{fill:#060617}
+.step{fill:var(--cyan);opacity:0;animation:step 6s linear infinite both;filter:drop-shadow(0 0 4px rgba(82,215,255,.9))}
+@keyframes walk{0%{transform:translateX(0)}100%{transform:translateX(200px)}}
+@keyframes step{0%{opacity:0}2%{opacity:.95}16%{opacity:0}100%{opacity:0}}
+
+/* B. Don't collect it */
+.strand{fill:none;stroke-width:2;stroke-linecap:round}
+.strand.keep{stroke:var(--mint);filter:drop-shadow(0 0 3px rgba(93,255,200,.8))}
+.strand.cut{stroke:var(--pink);stroke-dasharray:100;animation:snip 6s ease-in-out infinite both;animation-delay:var(--d)}
+.end{animation:endfade 6s ease-in-out infinite both;animation-delay:var(--d)}
+.end.keep{animation:none;fill:var(--mint)}
+.end.cut{fill:var(--pink)}
+.snip{fill:var(--amber);font-size:9px;font-weight:700;opacity:0;animation:pop 6s ease-out infinite both;animation-delay:var(--d)}
+@keyframes snip{0%,28%{stroke-dashoffset:0;opacity:1}40%{stroke-dashoffset:100;opacity:.2}86%{stroke-dashoffset:100;opacity:0}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes endfade{0%,30%{opacity:1}42%,86%{opacity:0}100%{opacity:1}}
+@keyframes pop{0%,27%{opacity:0;transform:translateY(0)}30%{opacity:1}40%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}
+
+/* C. Blur it */
+.b-pin{animation:bpin 6s ease-in-out infinite both}
+.b-pin path{fill:url(#pinGrad)}
+.b-pin circle{fill:#060617}
+.b-cell{fill:rgba(82,215,255,.22);stroke:var(--cyan);stroke-width:1.5;opacity:0;animation:bcell 6s ease-in-out infinite both}
+.b-rad{fill:rgba(255,43,214,.16);stroke:var(--pink);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:brad 6s ease-in-out infinite both}
+@keyframes bpin{0%{transform:translate(-7px,-30px);opacity:0}10%{transform:translate(-7px,-3px);opacity:1}14%{transform:translate(-4px,-5px)}18%{transform:translate(-9px,-1px)}22%{transform:translate(-5px,-4px)}26%{transform:translate(-8px,-2px)}36%{transform:translate(0,0);opacity:1}48%{transform:translate(0,0);opacity:0}100%{opacity:0}}
+@keyframes bcell{0%,30%{opacity:0}38%{opacity:1}62%{opacity:.6}72%,100%{opacity:0}}
+@keyframes brad{0%,44%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1)}88%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+
+/* D. Let it expire */
+.e-link{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:100;stroke-linecap:round;animation:elink 6s ease-in-out infinite both;filter:drop-shadow(0 0 3px rgba(82,215,255,.8))}
+.e-ring{fill:none;stroke:var(--pink);stroke-width:3;stroke-dasharray:100;stroke-linecap:round;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;animation:ering 6s linear infinite both}
+.e-spark{fill:var(--amber);opacity:0;animation:espark 6s ease-out infinite both}
+@keyframes elink{0%{stroke-dashoffset:100;opacity:1}14%{stroke-dashoffset:0;opacity:1}66%{stroke-dashoffset:0;opacity:1;stroke-dasharray:100 0}74%{stroke-dasharray:6 10;opacity:.5}82%,100%{stroke-dasharray:2 18;opacity:0}}
+@keyframes ering{0%,14%{stroke-dashoffset:100}68%,100%{stroke-dashoffset:0}}
+@keyframes espark{0%,67%{opacity:0}71%{opacity:1}82%,100%{opacity:0}}
+
+/* E. Test, fix, retest */
+.loop-ring{fill:none;stroke:rgba(82,215,255,.35);stroke-width:2;stroke-dasharray:4 6}
+.orbit{transform-box:view-box;transform-origin:60px 60px;animation:orbit 4.5s linear infinite}
+.orbit circle{fill:var(--pink);filter:drop-shadow(0 0 5px rgba(255,43,214,.9))}
+.node{fill:#0b0a1c;stroke:var(--cyan);stroke-width:1.5}
+.node-t{fill:var(--ink);font-size:8.5px;text-anchor:middle;dominant-baseline:middle;letter-spacing:.06em}
+@keyframes orbit{to{transform:rotate(360deg)}}
+
+/* F. Spider on a strand */
+.sp-swing{transform-box:view-box;transform-origin:60px 0;animation:swing 7s ease-in-out infinite both}
+.sp-drop{animation:drop 7s cubic-bezier(.3,.7,.4,1) infinite both}
+.sp-thread{stroke:var(--cyan);stroke-width:1.2;opacity:.8}
+.sp-leg{fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(255,43,214,.8))}
+.sp-body{fill:#14062a;stroke:var(--pink);stroke-width:2;filter:drop-shadow(0 0 4px rgba(255,43,214,.8))}
+.sp-eye{fill:var(--cyan)}
+@keyframes drop{0%{transform:translateY(-70px)}18%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes swing{0%,18%{transform:rotate(0)}28%{transform:rotate(7deg)}38%{transform:rotate(-5deg)}48%{transform:rotate(3deg)}58%,100%{transform:rotate(0)}}
+
+/* Phone */
+@media (max-width:760px){
+  .page{padding-block:28px 48px;gap:18px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+  .glass{padding:24px 20px;border-radius:20px}
+  .hero{grid-template-columns:minmax(0,1fr);padding:32px 22px 28px;gap:22px;border-radius:24px}
+  .hero-premise-row{grid-template-columns:minmax(0,1fr) 180px;gap:16px}
+  .hero-art{max-width:260px}
+  .qs,.principles,.media{grid-template-columns:minmax(0,1fr)}
+  .principle{grid-template-columns:110px minmax(0,1fr);column-gap:14px;align-items:start}
+  .principle .tile{grid-row:span 2}
+  .talk{grid-template-columns:minmax(0,1fr)}
+  .talk-art{max-width:150px}
+  .sponsor{grid-template-columns:minmax(0,1fr)}
+  .spider-wrap{display:none}
 }
-
-.hero {
-  min-height:330px;
-  padding:56px 56px 48px;
-  border-radius:30px;
-  margin-bottom:26px;
+@media (max-width:420px){
+  .hero-premise-row{grid-template-columns:minmax(0,1fr) 120px;gap:10px}
+  .hero-art{max-width:120px}
+  .principle{grid-template-columns:minmax(0,1fr)}
+  .principle .tile{grid-row:auto;max-width:180px}
 }
-
-.page section {
-  padding:30px 34px;
-  border-radius:24px;
-  margin:22px 0;
+@media (max-aspect-ratio:3/4){.bg-video{object-position:58% center}}
+@supports (-moz-appearance:none){
+  .glass{background:linear-gradient(135deg,rgba(7,7,18,.90),rgba(18,12,40,.84)),radial-gradient(circle at 14% 18%,rgba(82,215,255,.08),transparent 34%),radial-gradient(circle at 86% 12%,rgba(255,43,214,.09),transparent 30%);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
-
-.eyebrow {
-  margin:0 0 14px;
-  color:var(--blue-bright);
-  text-transform:uppercase;
-  letter-spacing:-.02em;
-  font-size:clamp(2.1rem, 5.2vw, 4.3rem);
-  line-height:.92;
-  font-weight:900;
-  text-shadow:0 0 18px rgba(82,215,255,.55);
+@media (prefers-reduced-motion:reduce){
+  .bg-video{display:none}
+  *,*::before,*::after{animation:none!important}
+  .step{opacity:.5}
+  .strand.cut,.end.cut{opacity:0}
+  .b-pin{opacity:0}.b-rad{opacity:1}
+  .e-link{opacity:.15}.e-ring{stroke-dashoffset:0}
 }
-
-.hero h1 {
-  max-width:650px;
-  margin:0 0 18px;
-  font-size:clamp(1.12rem, 2.2vw, 1.55rem);
-  line-height:1.24;
-  letter-spacing:.01em;
-  text-transform:uppercase;
-  color:#fff;
-  text-shadow:
-    0 0 12px rgba(82,215,255,.34),
-    0 0 28px rgba(255,43,214,.28);
-}
-
-.hero p:not(.eyebrow),
-.page section p {
-  max-width:720px;
-  margin:0;
-  color:rgba(236,238,255,.78);
-  font-size:1.02rem;
-  line-height:1.7;
-}
-
-.page section h2 {
-  margin:0 0 10px;
-  color:#fff;
-  font-size:1.25rem;
-  line-height:1.15;
-  letter-spacing:.01em;
-  text-shadow:0 0 16px rgba(255,43,214,.22);
-}
-
-.page a {
-  color:var(--blue-bright);
-  text-decoration:none;
-  border-bottom:1px solid rgba(82,215,255,.38);
-}
-
-.motif {
-  --trail-base-y:0px;
-  position:relative;
-  width:248px;
-  height:168px;
-  margin-top:22px;
-  border-radius:999px;
-  border:1px solid rgba(82,215,255,.24);
-  background:
-    radial-gradient(circle, rgba(82,215,255,.14), transparent 62%),
-    radial-gradient(circle at 70% 30%, rgba(255,43,214,.18), transparent 30%);
-  box-shadow:
-    0 0 30px rgba(25,167,255,.18),
-    inset 0 0 24px rgba(255,43,214,.08);
-  opacity:.9;
-}
-
-.pin {
-  position:absolute;
-  left:50%;
-  top:calc(50% + var(--trail-base-y));
-  width:34px;
-  height:34px;
-  transform:translate(-50%, -50%) rotate(-45deg);
-  border-radius:50% 50% 50% 0;
-  background:linear-gradient(135deg, var(--pink), var(--blue-bright));
-  box-shadow:0 0 22px rgba(255,43,214,.65);
-}
-
-.pin::after {
-  content:"";
-  position:absolute;
-  inset:9px;
-  border-radius:50%;
-  background:#060617;
-}
-
-.trail {
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:var(--blue-bright);
-  box-shadow:0 0 10px rgba(82,215,255,.62);
-  transform:translate(-50%, -50%);
-}
-
-.trail-1  { margin-left:34px;  margin-top:calc(var(--trail-base-y) + 0px);  width:9px;   height:9px;   opacity:.86; }
-.trail-2  { margin-left:56px;  margin-top:calc(var(--trail-base-y) - 8px);  width:8.5px; height:8.5px; opacity:.76; }
-.trail-3  { margin-left:78px;  margin-top:calc(var(--trail-base-y) + 8px);  width:8px;   height:8px;   opacity:.68; }
-.trail-4  { margin-left:100px; margin-top:calc(var(--trail-base-y) - 7px);  width:7.5px; height:7.5px; opacity:.60; }
-.trail-5  { margin-left:122px; margin-top:calc(var(--trail-base-y) + 7px);  width:7px;   height:7px;   opacity:.52; }
-.trail-6  { margin-left:144px; margin-top:calc(var(--trail-base-y) - 6px);  width:6.5px; height:6.5px; opacity:.46; }
-.trail-7  { margin-left:166px; margin-top:calc(var(--trail-base-y) + 6px);  width:6px;   height:6px;   opacity:.40; }
-.trail-8  { margin-left:188px; margin-top:calc(var(--trail-base-y) - 5px);  width:5.5px; height:5.5px; opacity:.34; }
-.trail-9  { margin-left:210px; margin-top:calc(var(--trail-base-y) + 5px);  width:5px;   height:5px;   opacity:.28; }
-.trail-10 { margin-left:232px; margin-top:calc(var(--trail-base-y) - 4px);  width:4.5px; height:4.5px; opacity:.22; }
-.trail-11 { margin-left:254px; margin-top:calc(var(--trail-base-y) + 4px);  width:4px;   height:4px;   opacity:.16; }
-
-.btn {
-  display:inline-block;
-  padding:10px 16px;
-  border-radius:8px;
-  text-decoration:none;
-  font-weight:600;
-  margin-right:10px;
-}
-
-.btn-sponsor {
-  background:#db61a2;
-  color:#fff;
-}
-
-.btn-sponsor:hover {
-  background:#c74f90;
-}
-
-.btn-contact {
-  background:#24292f;
-  color:#fff;
-}
-
-.btn-contact:hover {
-  background:#3a3f46;
-}
-
-@media (max-width:720px) {
-  .page {
-    width:min(100% - 24px, 980px);
-    padding:28px 0 56px;
-  }
-
-  .hero {
-    min-height:0;
-    padding:34px 24px 30px;
-    border-radius:24px;
-  }
-
-  .page section {
-    padding:24px 22px;
-  }
-
-  .motif {
-    width:176px;
-    height:118px;
-    margin-top:24px;
-  }
-}
-
-@media (max-aspect-ratio: 3/4) {
-  .bg-video {
-    object-position:58% center;
-  }
-}
-
-@supports (-moz-appearance:none) {
-  .hero,
-  .page section {
-    background:
-      linear-gradient(135deg, rgba(7,7,18,.90), rgba(18,12,40,.84)),
-      radial-gradient(circle at 14% 18%, rgba(82,215,255,.08), transparent 34%),
-      radial-gradient(circle at 86% 12%, rgba(255,43,214,.09), transparent 30%);
-    -webkit-backdrop-filter:none;
-    backdrop-filter:none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-video {
-    display:none;
-  }
-
-  .hero,
-  .page section {
-    background:
-      linear-gradient(135deg, rgba(7,7,18,.92), rgba(18,12,40,.88)),
-      radial-gradient(circle at 14% 18%, rgba(82,215,255,.07), transparent 34%),
-      radial-gradient(circle at 86% 12%, rgba(255,43,214,.08), transparent 30%);
-    -webkit-backdrop-filter:none;
-    backdrop-filter:none;
-  }
-}
-
 </style>
 </head>
 <body>
+
 <div class="bg-video-fallback" aria-hidden="true"></div>
 <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="WebGraffiti-poster.jpg" aria-hidden="true" tabindex="-1">
   <source src="WebGraffiti.mp4" type="video/mp4">
   <source src="WebGraffiti.webm" type="video/webm">
 </video>
 
-<main class="page">
-  <header class="hero">
-    <p class="eyebrow">WeWatch</p>
-    <h1>Privacy-by-Design Community Safety Reporting 
-      </h1>
-    <p>
-      WeWatch is a map-driven incident reporting platform designed around the assumption that attacks are inevitable. Presented at Crypto and Privacy Village at DEF CON 34.
-    </p>
-    <div class="motif" aria-hidden="true">
-      <span class="pin"></span>
-      <span class="trail trail-1"></span>
-      <span class="trail trail-2"></span>
-      <span class="trail trail-3"></span>
-      <span class="trail trail-4"></span>
-      <span class="trail trail-5"></span>
-      <span class="trail trail-6"></span>
-      <span class="trail trail-7"></span>
-      <span class="trail trail-8"></span>
-      <span class="trail trail-9"></span>
-      <span class="trail trail-10"></span>
-      <span class="trail trail-11"></span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2bd6"/><stop offset="1" stop-color="#52d7ff"/>
+    </linearGradient>
+  </defs>
+</svg>
 
+<main class="page">
+
+  <!-- HERO -->
+  <header class="glass hero">
+    <div class="hero-copy">
+      <span class="chip">DEF CON 34 · Crypto &amp; Privacy Village</span>
+      <p class="eyebrow">WeWatch</p>
+      <h1>Privacy-by-Design Community Safety Reporting</h1>
+      <div class="hero-premise-row">
+        <p class="premise">You do not have to <em>sacrifice your privacy</em> to protect your community.</p>
+        <div class="hero-art">
+          <div class="tile" aria-hidden="true">
+            <svg class="anim" viewBox="0 0 240 120">
+              <g>
+                <line class="grid-line" x1="0" y1="30" x2="240" y2="30"/><line class="grid-line" x1="0" y1="60" x2="240" y2="60"/><line class="grid-line" x1="0" y1="90" x2="240" y2="90"/>
+                <line class="grid-line" x1="40" y1="0" x2="40" y2="120"/><line class="grid-line" x1="80" y1="0" x2="80" y2="120"/><line class="grid-line" x1="120" y1="0" x2="120" y2="120"/><line class="grid-line" x1="160" y1="0" x2="160" y2="120"/><line class="grid-line" x1="200" y1="0" x2="200" y2="120"/>
+              </g>
+              <circle class="step" cx="38"  cy="82" r="4"   style="animation-delay:.54s"/>
+              <circle class="step" cx="58"  cy="76" r="3.8" style="animation-delay:1.14s"/>
+              <circle class="step" cx="78"  cy="84" r="3.6" style="animation-delay:1.74s"/>
+              <circle class="step" cx="98"  cy="77" r="3.4" style="animation-delay:2.34s"/>
+              <circle class="step" cx="118" cy="84" r="3.4" style="animation-delay:2.94s"/>
+              <circle class="step" cx="138" cy="77" r="3.4" style="animation-delay:3.54s"/>
+              <circle class="step" cx="158" cy="84" r="3.4" style="animation-delay:4.14s"/>
+              <circle class="step" cx="178" cy="77" r="3.4" style="animation-delay:4.74s"/>
+              <circle class="step" cx="198" cy="84" r="3.4" style="animation-delay:5.34s"/>
+              <g transform="translate(20 0)"><g class="trail-pin">
+                <g transform="translate(0 52)">
+                  <path d="M0,-18 C9,-18 14,-11 14,-4 C14,6 0,22 0,22 C0,22 -14,6 -14,-4 C-14,-11 -9,-18 0,-18Z" style="filter:drop-shadow(0 0 6px rgba(255,43,214,.7))"/>
+                  <circle cx="0" cy="-4" r="5"/>
+                </g>
+              </g></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p>WeWatch is a community safety platform built around privacy and security. Rather than designing for a world where attacks can always be prevented, I designed for one where even a database breach should reveal as little as possible about its users. After all, who you are, where you've been, and who you care about should never be the price of keeping your neighborhood safe.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#how-it-works">See how it works</a>
+        <a class="btn btn-ghost" href="#defcon-talk">About the DEF CON talk</a>
+      </div>
     </div>
   </header>
 
-  <section id="thesis">
-    <h2>Core idea</h2>
-    <p>Most safety apps collect sensitive data first and 
-        protect it later. WeWatch flips that model: sensitive 
-        fields are transformed before storage so the platform 
-        is structurally limited in what it can reveal, 
-        even after compromise.</p>
+  <!-- CORE IDEA -->
+  <section class="glass" id="thesis">
+    <p class="label">Core idea</p>
+    <h2>A safety app shouldn't become a surveillance tool</h2>
+    <div class="stack">
+      <p>When I started designing WeWatch, I wasn't only asking how to protect people's data. I was asking how to keep the app itself from becoming an instrument of surveillance.</p>
+      <p>Most safety apps collect first and protect later. Location, identity, relationships and behavior over time are the data those apps are built on. When that data leaks, it becomes a map to the very people who reached for a safety app because they didn't feel safe.</p>
+      <p>So I asked what I actually needed to know about someone to keep them safe. The answer was: not much. Instead of relying entirely on my ability to protect sensitive information, I limited how much I would ever be in a position to lose.</p>
+      <blockquote class="pull">If a server is breached or seized tomorrow, is your safety protected by a policy, or by architecture?</blockquote>
+    </div>
   </section>
 
-  <section id="threat-model">
-    <h2>Threat model</h2>
-    <p>The focus is practical adversaries: abusers, stalkers, 
-      mass scrapers, malicious insiders, and breach actors.</p>
-    </section>
-
-  <section id="how-it-works">
-    <h2>How the design reduces exposure</h2>
-    <p>WeWatch takes a privacy/security first approach to 
-      development, assessing possible risks and designing 
-      based on those results.</p>
+  <!-- THREAT MODEL -->
+  <section class="glass" id="threat-model">
+    <p class="label">Threat model</p>
+    <h2>For some people, being found is the threat</h2>
+    <div class="stack">
+      <p>My threat model extended beyond conventional cyberattacks. I also considered what could happen when the platform's own functionality was weaponized against the people it was designed to protect.</p>
+      <p>That meant designing with the following adversaries in mind:</p>
+      <ul class="who">
+        <li>Stalkers and abusive partners seeking to locate someone</li>
+        <li>Neighbors using community reporting to monitor individuals</li>
+        <li>Data scrapers building profiles and tracking patterns</li>
+        <li>Malicious insiders abusing privileged access</li>
+        <li>Attackers who successfully compromise the database</li>
+      </ul>
+      <p>The goal was to limit the harm these actors could cause, even when other protections failed.</p>
+      <p>At every step, I came back to two questions:</p>
+      <ol class="qs">
+        <li>What could someone learn about another person just by using WeWatch?</li>
+        <li>What could they learn if they broke into it?</li>
+      </ol>
+    </div>
   </section>
 
-  <section id="defcon-talk">
-    <h2>DEF CON 34 showcase</h2>
-    <p>This work was presented at Crypto and Privacy Village 
-      at DEF CON 34. Slides, testing artifacts, and the 
-      recorded session can be linked here as they become 
-      available. Built and presented by Jasmine Sutton, MS.</p>
+  <!-- HOW IT WORKS -->
+  <section class="glass" id="how-it-works">
+    <p class="label">How the design reduces exposure</p>
+    <h2>Collect less. Reveal less. Retain less.</h2>
+    <div class="stack">
+      <p>I examined the information a community safety platform typically collects, challenged whether each piece was necessary, and built WeWatch around three principles.</p>
+      <div class="principles">
+
+        <article class="principle">
+          <div class="tile" aria-hidden="true">
+            <svg class="anim" viewBox="0 0 160 110">
+              <path class="strand keep" d="M80 55 L140 30"/>
+              <path class="strand keep" d="M80 55 L138 84"/>
+              <path class="strand cut" pathLength="100" d="M80 55 L22 22" style="--d:0s"/>
+              <path class="strand cut" pathLength="100" d="M80 55 L80 8"  style="--d:.45s"/>
+              <path class="strand cut" pathLength="100" d="M80 55 L18 66" style="--d:.9s"/>
+              <path class="strand cut" pathLength="100" d="M80 55 L44 100" style="--d:1.35s"/>
+              <circle class="end keep" cx="140" cy="30" r="4"/>
+              <circle class="end keep" cx="138" cy="84" r="4"/>
+              <circle class="end cut" cx="22" cy="22" r="4" style="--d:0s"/>
+              <circle class="end cut" cx="80" cy="8"  r="4" style="--d:.45s"/>
+              <circle class="end cut" cx="18" cy="66" r="4" style="--d:.9s"/>
+              <circle class="end cut" cx="44" cy="100" r="4" style="--d:1.35s"/>
+              <text class="snip" x="44" y="36" style="--d:0s">SNIP</text>
+              <text class="snip" x="84" y="28" style="--d:.45s">SNIP</text>
+              <text class="snip" x="30" y="56" style="--d:.9s">SNIP</text>
+              <text class="snip" x="54" y="84" style="--d:1.35s">SNIP</text>
+              <circle cx="80" cy="55" r="9" fill="#0b0a1c" stroke="#52d7ff" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>Collect less</h3>
+          <p>No names, no emails, no unnecessary personal information. Data that never enters the system cannot be exposed through a breach or abused through a search.</p>
+        </article>
+
+        <article class="principle">
+          <div class="tile" aria-hidden="true">
+            <svg class="anim" viewBox="0 0 160 110">
+              <g>
+                <line class="grid-line" x1="0" y1="35" x2="160" y2="35"/><line class="grid-line" x1="0" y1="65" x2="160" y2="65"/><line class="grid-line" x1="0" y1="95" x2="160" y2="95"/>
+                <line class="grid-line" x1="35" y1="0" x2="35" y2="110"/><line class="grid-line" x1="65" y1="0" x2="65" y2="110"/><line class="grid-line" x1="95" y1="0" x2="95" y2="110"/><line class="grid-line" x1="125" y1="0" x2="125" y2="110"/>
+              </g>
+              <circle class="b-rad" cx="80" cy="50" r="34"/>
+              <rect class="b-cell" x="65" y="35" width="30" height="30" rx="2"/>
+              <g class="b-pin">
+                <g transform="translate(80 36)">
+                  <path d="M0,-14 C7,-14 11,-9 11,-3 C11,5 0,14 0,14 C0,14 -11,5 -11,-3 C-11,-9 -7,-14 0,-14Z" style="filter:drop-shadow(0 0 5px rgba(255,43,214,.7))"/>
+                  <circle cx="0" cy="-3" r="4"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h3>Reveal less</h3>
+          <p>The community needs to know where something happened, not exactly where you were. Public report locations are obfuscated on your device before transmission and displayed as approximate areas. When you choose to share your precise location with someone you trust, it is encrypted on your device before reaching the server.</p>
+        </article>
+
+        <article class="principle">
+          <div class="tile" aria-hidden="true">
+            <svg class="anim" viewBox="0 0 160 110">
+              <circle cx="80" cy="24" r="13" fill="none" stroke="rgba(255,43,214,.2)" stroke-width="3"/>
+              <circle class="e-ring" cx="80" cy="24" r="13" pathLength="100"/>
+              <line x1="80" y1="24" x2="80" y2="16" stroke="#eceeff" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="80" y1="24" x2="86" y2="27" stroke="#eceeff" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="e-link" pathLength="100" d="M36 74 Q80 52 124 74"/>
+              <circle class="e-spark" cx="80" cy="63" r="3"/>
+              <circle class="e-spark" cx="70" cy="66" r="2"/>
+              <circle class="e-spark" cx="91" cy="65" r="2"/>
+              <g>
+                <circle cx="28" cy="68" r="7" fill="#0b0a1c" stroke="#52d7ff" stroke-width="2"/>
+                <path d="M15 94 Q28 76 41 94" fill="#0b0a1c" stroke="#52d7ff" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="118" y="62" width="26" height="32" rx="4" fill="#0b0a1c" stroke="#ff2bd6" stroke-width="2"/>
+                <line x1="124" y1="72" x2="138" y2="72" stroke="#ff2bd6" stroke-width="1.6"/>
+                <line x1="124" y1="79" x2="138" y2="79" stroke="#ff2bd6" stroke-width="1.6"/>
+                <line x1="124" y1="86" x2="133" y2="86" stroke="#ff2bd6" stroke-width="1.6"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Retain less</h3>
+          <p>Information should only exist for as long as it serves a purpose. The associations between users and their reports are deliberately temporary, limiting the ability to reconstruct an individual's activity over time.</p>
+        </article>
+      </div>
+
+    </div>
   </section>
 
-<section id="sponsor">
-  <h2>Sponsorship & Contact</h2>
-  <p>
-    This project was made by one person over several months of lack of sleep and eternal drive.
-    Many things were sacrificed to get this project to where it is, but I'm not done yet!
-    If you would like to help, I'd be eternally grateful.
-  </p>
+  <!-- DEF CON -->
+  <section class="glass" id="defcon-talk">
+    <p class="label">DEF CON 34 showcase</p>
+    <h2>Your friendly neighborhood privacy advocate</h2>
+    <div class="talk">
+      <div class="talk-copy">
+        <p>One of my favorite superheroes protects his neighborhood without ever having to reveal who he is. For Spider-Man, anonymity doesn't stand in the way of community safety. It's part of what makes it possible.</p>
+        <p><strong>Why shouldn't the rest of us have that same protection?</strong></p>
+        <p>In August 2026, I brought that question to the Cryptography and Privacy Village at DEF CON 34. I explored the surveillance risks of community safety platforms, the architectural decisions behind WeWatch, and the vulnerabilities I uncovered by attacking my own application.</p>
+        <p>What began as my master's capstone has evolved into an ongoing exploration of privacy by design. Since DEF CON, I've continued building, breaking, and refining WeWatch, challenging my own assumptions along the way.</p>
+        <div class="media">
+          <div class="media-item">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="7" width="24" height="17" rx="2" fill="none" stroke="#52d7ff" stroke-width="2"/><rect x="7" y="11" width="24" height="17" rx="2" fill="#0b0a1c" stroke="#ff2bd6" stroke-width="2"/></svg>
+            <div><b>Slides</b><small>Coming soon</small></div>
+          </div>
+          <div class="media-item">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#52d7ff" stroke-width="2"/><path d="M13 10 L25 17 L13 24Z" fill="#ff2bd6"/></svg>
+            <div><b>Recording</b><small>Coming soon</small></div>
+          </div>
+        </div>
+        <p class="byline">Built and presented by Jasmine Sutton, MS.</p>
+      </div>
+      <div class="talk-art" aria-hidden="true">
+        <div class="tile">
+          <svg class="anim" viewBox="0 0 120 120">
+            <circle class="loop-ring" cx="60" cy="60" r="40"/>
+            <g class="orbit"><circle cx="60" cy="20" r="4.5"/></g>
+            <circle class="node" cx="60" cy="20" r="15"/><text class="node-t" x="60" y="20.5">TEST</text>
+            <circle class="node" cx="95" cy="80" r="15"/><text class="node-t" x="95" y="80.5">FIX</text>
+            <circle class="node" cx="25" cy="80" r="15"/><text class="node-t" x="25" y="80.5" style="font-size:7px">RETEST</text>
+          </svg>
+        </div>
+        <span class="caption">Attack, fix, repeat</span>
+      </div>
+    </div>
+  </section>
 
-  <p>
-    <a href="https://github.com/sponsors/JasmineSutton" target="_blank" rel="noopener noreferrer">
-      <img alt="Sponsor @JasmineSutton" src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?logo=github">
-    </a>
-  </p>
+  <!-- SPONSOR -->
+  <section class="glass" id="sponsor">
+    <p class="label">Sponsorship &amp; contact</p>
+    <h2>Help Keep WeWatch Under Attack!</h2>
+    <div class="sponsor">
+      <div class="sponsor-copy">
+        <p>I believe we can build technology that empowers communities without compromising the people in them. WeWatch is my way of exploring what's possible.</p>
+        <p>My research extends beyond the application itself. I want to measure the privacy these architectural decisions actually afford, understand how they hold up under attack, and develop ways to evaluate privacy guarantees before applications ever reach the public.</p>
+        <p><strong>Support the project</strong></p>
+        <p>WeWatch is an independently developed research project. Sponsorship helps fund infrastructure, continued development, and security testing, allowing me to keep building, breaking, and improving it.</p>
+        <p><strong>Challenge my work</strong></p>
+        <p>Found a vulnerability, a flaw in my reasoning, or a way to undermine a privacy protection? I want to hear about it! Please contact me to join the red team efforts and help shape the future of WeWatch.</p>
+        <div class="actions">
+          <a href="https://github.com/sponsors/JasmineSutton" target="_blank" rel="noopener noreferrer">
+            <img alt="Sponsor @JasmineSutton" src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?logo=github">
+          </a>
+          <a class="btn btn-primary btn-contact" href="mailto:Jasmine.Sutton@live.com">Contact</a>
+        </div>
+      </div>
+      <div class="spider-wrap" aria-hidden="true">
+        <svg class="anim" viewBox="0 0 120 170" style="max-width:120px">
+          <g class="sp-swing">
+            <g class="sp-drop">
+              <line class="sp-thread" x1="60" y1="-80" x2="60" y2="96"/>
+              <g transform="translate(60 112)">
+                <path class="sp-leg" d="M-8 -4 L-22 -16 L-30 -4"/>
+                <path class="sp-leg" d="M-9 2 L-26 -4 L-34 10"/>
+                <path class="sp-leg" d="M-9 8 L-24 12 L-30 26"/>
+                <path class="sp-leg" d="M-7 13 L-18 24 L-20 36"/>
+                <path class="sp-leg" d="M8 -4 L22 -16 L30 -4"/>
+                <path class="sp-leg" d="M9 2 L26 -4 L34 10"/>
+                <path class="sp-leg" d="M9 8 L24 12 L30 26"/>
+                <path class="sp-leg" d="M7 13 L18 24 L20 36"/>
+                <ellipse class="sp-body" cx="0" cy="12" rx="11" ry="14"/>
+                <circle class="sp-body" cx="0" cy="-10" r="7"/>
+                <circle class="sp-eye" cx="-2.6" cy="-11" r="1.5"/>
+                <circle class="sp-eye" cx="2.6" cy="-11" r="1.5"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
 
-  <p>
-    <a href="https://github.com/sponsors/JasmineSutton" target="_blank" rel="noopener noreferrer" class="btn btn-sponsor">Sponsor</a>
-    <a href="mailto:jasmine.sutton@live.com" class="btn btn-contact">Contact</a>
-  </p>
-
-</section>
-
-
+  <footer>WeWatch · Jasmine Sutton, MS · Crypto &amp; Privacy Village, DEF CON 34</footer>
 </main>
+
 <script>
   (() => {
     const video = document.querySelector('.bg-video');
     const fallback = document.querySelector('.bg-video-fallback');
-
-    if (!video) {
-      return;
-    }
-
-    const hideFallback = () => {
-      if (fallback) {
-        fallback.style.display = 'none';
-      }
-    };
-
+    if (!video) return;
+    const hideFallback = () => { if (fallback) fallback.style.display = 'none'; };
     video.addEventListener('playing', hideFallback, { once: true });
-
     const tryPlay = () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         video.removeAttribute('autoplay');
         video.pause();
         return;
       }
-
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
-      video.setAttribute('muted', '');
-      video.setAttribute('playsinline', '');
-
-      const playPromise = video.play();
-
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          if (fallback) {
-            fallback.style.display = '';
-          }
-        });
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => { if (fallback) fallback.style.display = ''; });
       }
     };
-
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', tryPlay, { once: true });
     } else {
