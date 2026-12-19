@@ -115,10 +115,24 @@ strong{color:#fff;font-weight:600}
 .talk-art .tile{width:100%;padding:8px}
 
 /* Sponsor */
-.sponsor{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:24px;align-items:start}
+.sponsor{display:block}
 .sponsor-copy{min-width:0;display:grid;gap:14px}
 .mail{font-family:var(--f-mono);font-size:.85rem;color:var(--ink-faint);user-select:all}
-.spider-wrap{align-self:stretch;display:flex;justify-content:center}
+.red-team-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,360px);gap:24px;align-items:center}
+.sponsor-art{display:flex;justify-content:center}
+.sponsor-art svg{max-width:360px}
+.sense-ray{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;transform-box:view-box;transform-origin:180px 118px;opacity:0;animation:sense-burst 2.8s infinite}
+.sense-ray:nth-child(2n){stroke:var(--pink)}
+.sense-ray:nth-child(2n+1){stroke:var(--cyan)}
+.sense-ray.outer{animation-delay:.13s;stroke-width:2}
+.sense-ray.inner{animation-delay:.03s}
+.sense-head{animation:head-alert 2.8s infinite;transform-box:view-box;transform-origin:180px 118px}
+.sense-halo{fill:none;stroke:var(--purple);stroke-width:1.5;opacity:0;transform-box:view-box;transform-origin:180px 118px;animation:halo 2.8s infinite}
+.sense-flash{animation:flash 2.8s infinite;opacity:0}
+@keyframes sense-burst{0%,12%,72%,100%{opacity:0;transform:scale(.84)}18%{opacity:1;transform:scale(1.04)}25%{opacity:.7;transform:scale(.97)}32%{opacity:1;transform:scale(1.08)}43%{opacity:.82;transform:scale(1)}58%{opacity:0;transform:scale(1.19)}}
+@keyframes halo{0%,13%,70%,100%{opacity:0;transform:scale(.65)}20%{opacity:.7}53%{opacity:0;transform:scale(1.6)}}
+@keyframes head-alert{0%,12%,45%,100%{transform:rotate(0)}18%{transform:rotate(-4deg)}25%{transform:rotate(3deg)}32%{transform:rotate(-1deg)}}
+@keyframes flash{0%,13%,24%,100%{opacity:0}17%{opacity:.65}}
 
 footer{text-align:center;font-size:.85rem;color:var(--ink-faint);padding-top:4px}
 
@@ -172,16 +186,6 @@ svg text{font-family:var(--f-mono)}
 .node-t{fill:var(--ink);font-size:8.5px;text-anchor:middle;dominant-baseline:middle;letter-spacing:.06em}
 @keyframes orbit{to{transform:rotate(360deg)}}
 
-/* F. Spider on a strand */
-.sp-swing{transform-box:view-box;transform-origin:60px 0;animation:swing 7s ease-in-out infinite both}
-.sp-drop{animation:drop 7s cubic-bezier(.3,.7,.4,1) infinite both}
-.sp-thread{stroke:var(--cyan);stroke-width:1.2;opacity:.8}
-.sp-leg{fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(255,43,214,.8))}
-.sp-body{fill:#14062a;stroke:var(--pink);stroke-width:2;filter:drop-shadow(0 0 4px rgba(255,43,214,.8))}
-.sp-eye{fill:var(--cyan)}
-@keyframes drop{0%{transform:translateY(-70px)}18%{transform:translateY(0)}100%{transform:translateY(0)}}
-@keyframes swing{0%,18%{transform:rotate(0)}28%{transform:rotate(7deg)}38%{transform:rotate(-5deg)}48%{transform:rotate(3deg)}58%,100%{transform:rotate(0)}}
-
 /* Phone */
 @media (max-width:760px){
   .page{padding-block:28px 48px;gap:18px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
@@ -194,14 +198,15 @@ svg text{font-family:var(--f-mono)}
   .principle .tile{grid-row:span 2}
   .talk{grid-template-columns:minmax(0,1fr)}
   .talk-art{max-width:150px}
-  .sponsor{grid-template-columns:minmax(0,1fr)}
-  .spider-wrap{display:none}
+  .red-team-row{grid-template-columns:minmax(0,1fr) 150px;gap:12px}
 }
 @media (max-width:420px){
   .hero-premise-row{grid-template-columns:minmax(0,1fr) 120px;gap:10px}
   .hero-art{max-width:120px}
   .principle{grid-template-columns:minmax(0,1fr)}
   .principle .tile{grid-row:auto;max-width:180px}
+  .red-team-row{grid-template-columns:minmax(0,1fr) 110px;gap:8px}
+  .sponsor-art svg{max-width:110px}
 }
 @media (max-aspect-ratio:3/4){.bg-video{object-position:58% center}}
 @supports (-moz-appearance:none){
@@ -214,6 +219,8 @@ svg text{font-family:var(--f-mono)}
   .strand.cut,.end.cut{opacity:0}
   .b-pin{opacity:0}.b-rad{opacity:1}
   .e-link{opacity:.15}.e-ring{stroke-dashoffset:0}
+  .sense-ray{opacity:.7;transform:none}
+  .sense-halo{opacity:.35;transform:none}
 }
 </style>
 </head>
@@ -335,10 +342,10 @@ svg text{font-family:var(--f-mono)}
               <circle class="end cut" cx="80" cy="8"  r="4" style="--d:.45s"/>
               <circle class="end cut" cx="18" cy="66" r="4" style="--d:.9s"/>
               <circle class="end cut" cx="44" cy="100" r="4" style="--d:1.35s"/>
-              <text class="snip" x="44" y="36" style="--d:0s">SNIP</text>
-              <text class="snip" x="84" y="28" style="--d:.45s">SNIP</text>
-              <text class="snip" x="30" y="56" style="--d:.9s">SNIP</text>
-              <text class="snip" x="54" y="84" style="--d:1.35s">SNIP</text>
+              <text class="snip" x="44" y="36" style="--d:0s">✂️</text>
+              <text class="snip" x="84" y="28" style="--d:.45s">✂️</text>
+              <text class="snip" x="30" y="56" style="--d:.9s">✂️</text>
+              <text class="snip" x="54" y="84" style="--d:1.35s">✂️</text>
               <circle cx="80" cy="55" r="9" fill="#0b0a1c" stroke="#52d7ff" stroke-width="2"/>
             </svg>
           </div>
@@ -446,36 +453,35 @@ svg text{font-family:var(--f-mono)}
         <p><strong>Support the project</strong></p>
         <p>WeWatch is an independently developed research project. Sponsorship helps fund infrastructure, continued development, and security testing, allowing me to keep building, breaking, and improving it.</p>
         <p><strong>Challenge my work</strong></p>
-        <p>Found a vulnerability, a flaw in my reasoning, or a way to undermine a privacy protection? I want to hear about it! Please contact me to join the red team efforts and help shape the future of WeWatch.</p>
+        <div class="red-team-row">
+          <p>Found a vulnerability, a flaw in my reasoning, or a way to undermine a privacy protection? I want to hear about it! Please contact me to join the red team efforts and help shape the future of WeWatch.</p>
+          <div class="sponsor-art">
+            <svg class="anim" viewBox="0 0 360 240" role="img" aria-label="A masked silhouette surrounded by pulsing comic-book danger signals">
+              <g class="sense-halo"><ellipse cx="180" cy="118" rx="76" ry="86"/></g>
+              <g fill="none" stroke-linecap="round">
+                <path class="sense-ray outer" d="M91 49 76 33 83 30 65 12"/><path class="sense-ray inner" d="M122 69 104 53 111 44 96 25"/>
+                <path class="sense-ray outer" d="M76 102 49 94 57 85 31 76"/><path class="sense-ray inner" d="M108 113 84 108 91 99 66 94"/>
+                <path class="sense-ray outer" d="M76 153 48 165 54 175 26 189"/><path class="sense-ray inner" d="M111 151 90 160 96 168 75 183"/>
+                <path class="sense-ray outer" d="M269 49 284 33 277 30 295 12"/><path class="sense-ray inner" d="M238 69 256 53 249 44 264 25"/>
+                <path class="sense-ray outer" d="M284 102 311 94 303 85 329 76"/><path class="sense-ray inner" d="M252 113 276 108 269 99 294 94"/>
+                <path class="sense-ray outer" d="M284 153 312 165 306 175 334 189"/><path class="sense-ray inner" d="M249 151 270 160 264 168 285 183"/>
+                <path class="sense-ray outer" d="M156 37 150 23 158 20 152 5"/><path class="sense-ray inner" d="M204 37 210 23 202 20 208 5"/>
+              </g>
+              <g class="sense-head">
+                <path d="M180 48 C148 48 132 73 133 109 Q134 151 161 171 Q180 185 199 171 Q226 151 227 109 C228 73 212 48 180 48Z" fill="#170c2c" stroke="#ff2bd6" stroke-width="2.5"/>
+                <g stroke="#713a85" fill="none" stroke-width="1" opacity=".8"><path d="M180 49V180M154 56Q169 111 158 169M206 56Q191 111 202 169M137 80Q180 103 223 80M133 110Q180 130 227 110M142 143Q180 158 218 143"/></g>
+                <path d="M141 94 Q150 95 174 122 Q160 139 147 125 Q140 117 141 94Z M219 94 Q210 95 186 122 Q200 139 213 125 Q220 117 219 94Z" fill="#e9faff" stroke="#52d7ff" stroke-width="2"/>
+                <g class="sense-flash" fill="none" stroke="#fff" stroke-width="3"><path d="M141 94 Q150 95 174 122 M219 94 Q210 95 186 122"/></g>
+              </g>
+            </svg>
+          </div>
+        </div>
         <div class="actions">
           <a href="https://github.com/sponsors/JasmineSutton" target="_blank" rel="noopener noreferrer">
             <img alt="Sponsor @JasmineSutton" src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?logo=github">
           </a>
           <a class="btn btn-primary btn-contact" href="mailto:Jasmine.Sutton@live.com">Contact</a>
         </div>
-      </div>
-      <div class="spider-wrap" aria-hidden="true">
-        <svg class="anim" viewBox="0 0 120 170" style="max-width:120px">
-          <g class="sp-swing">
-            <g class="sp-drop">
-              <line class="sp-thread" x1="60" y1="-80" x2="60" y2="96"/>
-              <g transform="translate(60 112)">
-                <path class="sp-leg" d="M-8 -4 L-22 -16 L-30 -4"/>
-                <path class="sp-leg" d="M-9 2 L-26 -4 L-34 10"/>
-                <path class="sp-leg" d="M-9 8 L-24 12 L-30 26"/>
-                <path class="sp-leg" d="M-7 13 L-18 24 L-20 36"/>
-                <path class="sp-leg" d="M8 -4 L22 -16 L30 -4"/>
-                <path class="sp-leg" d="M9 2 L26 -4 L34 10"/>
-                <path class="sp-leg" d="M9 8 L24 12 L30 26"/>
-                <path class="sp-leg" d="M7 13 L18 24 L20 36"/>
-                <ellipse class="sp-body" cx="0" cy="12" rx="11" ry="14"/>
-                <circle class="sp-body" cx="0" cy="-10" r="7"/>
-                <circle class="sp-eye" cx="-2.6" cy="-11" r="1.5"/>
-                <circle class="sp-eye" cx="2.6" cy="-11" r="1.5"/>
-              </g>
-            </g>
-          </g>
-        </svg>
       </div>
     </div>
   </section>
